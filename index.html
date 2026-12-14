@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The_Lalaukan</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: #17324d;
+      background: #f1fbff;
+    }
+
+    header {
+      padding: 65px 20px;
+      text-align: center;
+      color: white;
+      background:    linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)),
+    url("poto/logotoko.jpeg") center/cover no-repeat;
+    }
+
+    header h1 {
+      margin: 0 0 14px;
+      font-size: clamp(30px, 5vw, 48px);
+    }
+
+    header p {
+      max-width: 700px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px;
+      background: white;
+      box-shadow: 0 3px 10px #17324d18;
+    }
+
+    nav a {
+      padding: 9px 14px;
+      border-radius: 20px;
+      color: #087f99;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      color: white;
+      background: #0788a5;
+    }
+
+    main {
+      width: min(1100px, 92%);
+      margin: 35px auto;
+    }
+
+    section {
+      margin-bottom: 45px;
+      scroll-margin-top: 80px;
+    }
+
+    .judul-bagian {
+      margin-bottom: 8px;
+      color: #087f99;
+      text-align: center;
+    }
+
+    .pengantar {
+      margin: 0 auto 24px;
+      max-width: 700px;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    .kartu-container,
+    .produk-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      margin-top: 25px;
+    }
+
+    .kartu {
+      min-height: 185px;
+      padding: 22px;
+      border: 2px solid #d2f0f4;
+      border-radius: 16px;
+      background: white;
+      box-shadow: 0 5px 16px #17445a12;
+      text-align: center;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .kartu:hover,
+    .produk:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 24px #17445a22;
+    }
+
+    .ikon {
+      font-size: 40px;
+    }
+
+    .kartu h3 {
+      color: #0788a5;
+    }
+
+    .produk {
+      overflow: hidden;
+      border: 1px solid #d2f0f4;
+      border-radius: 15px;
+      background: white;
+      box-shadow: 0 5px 16px #17445a12;
+      transition: .2s;
+    }
+
+    .produk img {
+      display: block;
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      background: #e5f7fa;
+    }
+
+    .produk-info {
+      padding: 15px;
+    }
+
+    .produk-info h3 {
+      margin: 0 0 8px;
+      color: #0788a5;
+    }
+
+    .produk-info p {
+      min-height: 44px;
+      margin: 0 0 14px;
+      line-height: 1.5;
+    }
+
+    button,
+    .tombol-beli {
+      display: inline-block;
+      padding: 10px 17px;
+      border: 0;
+      border-radius: 8px;
+      color: white;
+      background: #0788a5;
+      font-size: 15px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    button:hover,
+    .tombol-beli:hover {
+      background: #056b83;
+    }
+
+    .tombol-beli {
+      width: 100%;
+      text-align: center;
+      background: #ee3157;
+    }
+
+    .tombol-beli:hover {
+      background: #cc2345;
+    }
+
+    .halaman-info {
+      padding: 25px;
+      border-radius: 16px;
+      background: white;
+      box-shadow: 0 5px 16px #17445a12;
+    }
+
+    .daftar-guppy {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      margin-top: 22px;
+    }
+
+    .guppy {
+      overflow: hidden;
+      border: 1px solid #d2f0f4;
+      border-radius: 14px;
+      background: white;
+    }
+
+    .guppy img {
+      display: block;
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .guppy-info {
+      padding: 14px;
+    }
+
+    .guppy-info h3 {
+      margin: 0 0 8px;
+      color: #0788a5;
+    }
+
+    .harga {
+  min-height: 0 !important;
+  margin: 0 0 14px !important;
+  color: #ee3157;
+  font-size: 18px;
+  font-weight: bold;
+}
+    .guppy-info p {
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    li {
+      margin: 12px 0;
+      line-height: 1.6;
+    }
+
+    .maps {
+      overflow: hidden;
+      border-radius: 14px;
+      background: #dceff2;
+    }
+
+    .maps iframe {
+      display: block;
+      width: 100%;
+      height: 350px;
+      border: 0;
+    }
+
+    footer {
+      padding: 22px;
+      color: white;
+      background: #087f99;
+      text-align: center;
+    }
+.langkah-pengemasan {
+  display: grid;
+  gap: 18px;
+  margin-top: 22px;
+}
+
+.langkah {
+  display: grid;
+  grid-template-columns: minmax(180px, 280px) 1fr;
+  align-items: center;
+  gap: 20px;
+  padding: 16px;
+  border: 1px solid #d2f0f4;
+  border-radius: 14px;
+  background: white;
+}
+
+.langkah img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.langkah h3 {
+  margin: 0 0 8px;
+  color: #0788a5;
+}
+
+.langkah p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* Tampilan ponsel */
+@media (max-width: 600px) {
+  .langkah {
+    grid-template-columns: 1fr;
+  }
+
+  .langkah img {
+    height: 200px;
+  }
+}
+    [hidden] {
+      display: none !important;
+    }
+  </style>
+</head>
+
+<body>
+  <header id="beranda">
+    <h1>Selamat Datang di Toko Ikan Guppy Kami! 🐠</h1>
+    <p>
+      Kami menyediakan ikan guppy pilihan dengan warna dan corak yang menarik.
+      Temukan ikan favorit Anda, pelajari cara merawatnya, dan pesan dengan mudah
+      melalui TikTok Shop kami.
+    </p>
+  </header>
+
+  <nav>
+    <a href="#beranda" onclick="tampilkanBeranda()">Beranda</a>
+    <a href="#marketplace" onclick="tampilkanBeranda()">Marketplace</a>
+    <a href="#informasi" onclick="tampilkanBeranda()">Informasi</a>
+    <a href="#alamat" onclick="tampilkanBeranda()">Alamat Toko</a>
+  </nav>
+
+  <main>
+    <div id="konten-utama">
+      <section id="marketplace">
+        <h2 class="judul-bagian">Marketplace Ikan Guppy</h2>
+        <p class="pengantar">
+          Pilih ikan yang Anda suka. Tekan tombol beli untuk melihat produk
+          di TikTok Shop kami.
+        </p>
+
+        <div class="produk-container">
+  <article class="produk">
+    <img src="poto/moscow.jpeg" alt="Ikan guppy Black Moscow">
+    <div class="produk-info">
+      <h3>Guppy Black Moscow</h3>
+      <p>Guppy dengan warna tubuh pekat dan tampilan elegan.</p>
+      <p class="harga">Rp7.000</p>
+      <a class="tombol-beli"
+         href="https://vt.tokopedia.com/t/ZS9PAjc2Q1FTX-4xKID/"
+         target="_blank" rel="noopener noreferrer">Beli di TikTok</a>
+    </div>
+  </article>
+
+  <article class="produk">
+    <img src="poto/albino.jpeg" alt="Ikan guppy Albino Koi">
+    <div class="produk-info">
+      <h3>Guppy Albino Koi</h3>
+      <p>Guppy Albino Koi dengan corak warna yang menarik.</p>
+      <p class="harga">Rp8.000</p>
+      <a class="tombol-beli"
+         href="https://vt.tokopedia.com/t/ZS9PA6NKffEY6-ieDJj/"
+         target="_blank" rel="noopener noreferrer">Beli di TikTok</a>
+    </div>
+  </article>
+
+  <article class="produk">
+    <img src="https://images.unsplash.com/photo-1522069169874-c58ec4b76be5?auto=format&amp;fit=crop&amp;w=700&amp;q=80"
+         alt="Ikan guppy Cobra">
+    <div class="produk-info">
+      <h3>Guppy Cobra</h3>
+      <p>Corak tubuhnya unik dengan pola menyerupai kulit ular.</p>
+      <p class="harga">Rp30.000</p>
+      <a class="tombol-beli" href="LINK_TIKTOK_ANDA"
+         target="_blank" rel="noopener noreferrer">Beli di TikTok</a>
+    </div>
+  </article>
+
+  <article class="produk">
+    <img src="https://images.unsplash.com/photo-1524704654690-b56c05c78a00?auto=format&amp;fit=crop&amp;w=700&amp;q=80"
+         alt="Ikan guppy Koi">
+    <div class="produk-info">
+      <h3>Guppy Koi</h3>
+      <p>Corak warna cerah yang terinspirasi dari ikan koi.</p>
+      <p class="harga">Rp30.000</p>
+      <a class="tombol-beli" href="LINK_TIKTOK_ANDA"
+         target="_blank" rel="noopener noreferrer">Beli di TikTok</a>
+    </div>
+  </article>
+
+  <article class="produk">
+    <img src="https://images.unsplash.com/photo-1535591273668-578e31182c4f?auto=format&amp;fit=crop&amp;w=700&amp;q=80"
+         alt="Ikan guppy Dragon">
+    <div class="produk-info">
+      <h3>Guppy Dragon</h3>
+      <p>Memiliki motif sisik menarik dan warna yang mencolok.</p>
+      <p class="harga">Rp30.000</p>
+      <a class="tombol-beli" href="LINK_TIKTOK_ANDA"
+         target="_blank" rel="noopener noreferrer">Beli di TikTok</a>
+    </div>
+  </article>
+
+  <article class="produk">
+    <img src="https://images.unsplash.com/photo-1522069169874-c58ec4b76be5?auto=format&amp;fit=crop&amp;w=700&amp;q=80"
+         alt="Ikan guppy Tuxedo">
+    <div class="produk-info">
+      <h3>Guppy Tuxedo</h3>
+      <p>Bagian tubuh belakangnya berwarna gelap seperti memakai tuxedo.</p>
+      <p class="harga">Rp30.000</p>
+      <a class="tombol-beli" href="LINK_TIKTOK_ANDA"
+         target="_blank" rel="noopener noreferrer">Beli di TikTok</a>
+    </div>
+  </article>
+
+  <article class="produk">
+    <img src="https://images.unsplash.com/photo-1524704654690-b56c05c78a00?auto=format&amp;fit=crop&amp;w=700&amp;q=80"
+         alt="Ikan guppy Platinum">
+    <div class="produk-info">
+      <h3>Guppy Platinum</h3>
+      <p>Guppy dengan warna terang berkilau seperti logam.</p>
+      <p class="harga">Rp30.000</p>
+      <a class="tombol-beli" href="LINK_TIKTOK_ANDA"
+         target="_blank" rel="noopener noreferrer">Beli di TikTok</a>
+    </div>
+  </article>
+</div>
+      </section>
+
+      <section id="informasi">
+        <h2 class="judul-bagian">Informasi Seputar Ikan</h2>
+        <p class="pengantar">Pilih kotak untuk membuka informasi yang Anda perlukan.</p>
+
+        <div class="kartu-container">
+          <article class="kartu" onclick="bukaHalaman('perawatan')">
+            <div class="ikon">🫧</div>
+            <h3>Cara Merawat Ikan</h3>
+            <p>Tips menjaga ikan tetap sehat dan nyaman.</p>
+          </article>
+
+          <article class="kartu" onclick="bukaHalaman('sakit')">
+            <div class="ikon">🐟</div>
+            <h3>Ciri-Ciri Ikan Sakit</h3>
+            <p>Kenali tanda ikan yang sedang tidak sehat.</p>
+          </article>
+
+          <article class="kartu" onclick="bukaHalaman('guppy')">
+            <div class="ikon">🌈</div>
+            <h3>Informasi lebih tentang Farm </h3>
+            <p>Lihat tentang farm saya lebih detail</p>
+          </article>
+
+          <article class="kartu" onclick="bukaHalaman('pengemasan')">
+            <div class="ikon">📦</div>
+            <h3>Cara Pengemasan</h3>
+            <p>Pelajari cara toko kami mengemas ikan untuk pengiriman.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="alamat">
+        <h2 class="judul-bagian">Alamat Toko Kami</h2>
+        <p class="pengantar">lokasi mini farm</p>
+        <div class="maps">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d830.3283001283634!2d107.83517126950882!3d-6.912028999567938!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zNsKwNTQnNDMuMyJTIDEwN8KwNTAnMDguOSJF!5e1!3m2!1sid!2sid!4v1796312655245!5m2!1sid!2sid" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+            loading="lazy"
+            title="Lokasi toko di Google Maps">
+          </iframe>
+        </div>
+      </section>
+    </div>
+
+    <section id="isi-halaman" class="halaman-info" hidden></section>
+  </main>
+
+  <footer>
+    © 2026 Toko Ikan Guppy
+  </footer>
+
+  <script>
+    const konten = {
+      perawatan: {
+        judul: "Cara Merawat Ikan",
+        isi: `
+          <ul>
+            <li>Gunakan akuarium bersih dan sesuai dengan jumlah ikan.</li>
+            <li>Ganti sebagian air secara rutin dan jaga kualitas air.</li>
+            <li>Gunakan filter dan pastikan suhu air sesuai untuk ikan.</li>
+            <li>Beri pakan secukupnya, biasanya 1–2 kali sehari.</li>
+            <li>Sesuaikan ikan baru dengan kondisi air sebelum dimasukkan ke akuarium.</li>
+          </ul>`
+      },
+
+      sakit: {
+        judul: "Ciri-Ciri Ikan Sakit",
+        isi: `
+          <ul>
+            <li>Ikan lesu atau sering diam di dasar akuarium.</li>
+            <li>Nafsu makan berkurang.</li>
+            <li>Sirip menguncup, rusak, atau berjumbai.</li>
+            <li>Muncul bintik, luka, atau perubahan warna.</li>
+            <li>Ikan sering megap-megap di permukaan air.</li>
+          </ul>
+          <p>Periksa kualitas air dan pisahkan ikan yang sakit.</p>`
+      },
+
+      guppy: {
+        judul: "Informasi Lebih tentang Farm ",
+        isi: `
+          <div class="daftar-guppy">
+            <article class="guppy">
+              <img src="https://images.unsplash.com/photo-1524704654690-b56c05c78a00?auto=format&fit=crop&w=700&q=80" alt="Guppy Moscow">
+              <div class="Mini Farm"><h3>Mini Farm</h3><p>Tempat saya ternak ikan bukanlah di lokasi yang besar tetapi di lokasi yang kecil untuk memanfaatkan lahan kosong yang berukuran L:2 P:3,farm mini saya ber lokasi di sumedang,haurngombong,</p></div>
+            </article>
+            <article class="guppy">
+              <img src="https://images.unsplash.com/photo-1535591273668-578e31182c4f?auto=format&fit=crop&w=700&q=80" alt="Guppy Halfmoon">
+              <div class="guppy-info"><h3>Pemasaran</h3><p>Untuk pemasaran saya memilih online dan offline,untuk online saya hanya dibeberapa media saja seperti Tik Tok Shop dan Facebook, untuk offline karna tidak ada tokonya jadi kebanyakan langsung datang kerumah saja</p></div>
+            </article>
+            <article class="guppy">
+              <img src="https://images.unsplash.com/photo-1522069169874-c58ec4b76be5?auto=format&fit=crop&w=700&q=80" alt="Guppy Cobra">
+              <div class="guppy-info"><h3>Why Guppy?</h3><p>Kenapa Guppy?Karena ikan guppy merupakan ikan yang gampang dipelihara dan tidak perlu media yang luas, berbeda dengan ikan hias lainnya yang beranak harus memiliki media yang sangat luas,selain karna mudah dipelihara ikan guupy memiliki banyak jenis dan harga yang sangat pariatif</p></div>
+            </article>
+          </div>`
+      },
+
+pengemasan: {
+  judul: "Cara Pengemasan Ikan di Toko Kami",
+  isi: `
+    <div class="langkah-pengemasan">
+      <article class="langkah">
+        <img src="poto/kahiji.jpeg" alt="packing yang proper">
+        <div>
+          <h3>1. Persiapan tempat packing yang proper</h3>
+          <p>Kami memeriksa kondisi tempat ikan sebelum dikirim agar ikan tahan benturan dna suhu luar</p>
+        </div>
+      </article>
+
+      <article class="langkah">
+        <img src="poto/kadua.jpeg" alt="Memasukkan ikan ke kantong khusus">
+        <div>
+          <h3>2. Mengemas dengan Air dan Oksigen</h3>
+          <p>Ikan dimasukkan ke kantong khusus berisi air bersih dan oksigen agar tetap nyaman selama perjalanan dan dengan dilapisi double plastik juga diselimuti oleh daun pohon pisang kering untung menjaga suhu dari luar</p>
+        </div>
+      </article>
+
+      <article class="langkah">
+        <img src="poto/katilu.jpeg" alt="pengemasan dimaksimalkan">
+        <div>
+          <h3>3. menyempurnakan pengemasan </h3>
+          <p>Kantong diikat rapat dan diberi lapisan tambahan untuk membantu mencegah kebocoran sebelum dilapisi buble wrap</p>
+        </div>
+      </article>
+
+      <article class="langkah">
+        <img src="poto/opat.jpeg" alt="melapisi buble wrap">
+        <div>
+          <h3>4. Memasukkan ke Kotak Pengiriman</h3>
+          <p>Kantong ikan ditempatkan di dalam kotak yang kokoh dan diberi pelindung yaitu buble wrap agar lebih aman saat dikirim dan tahan guncangan </p>
+        </div>
+      </article>
+    </div>
+
+    <p>Silakan hubungi toko kami untuk menanyakan pilihan pengiriman.</p>`
+  }
+    }
+    function bukaHalaman(nama) {
+      document.getElementById("konten-utama").hidden = true;
+      const halaman = document.getElementById("isi-halaman");
+      halaman.hidden = false;
+      halaman.innerHTML = `
+        <button onclick="kembali()">← Kembali</button>
+        <h2 class="judul-bagian">${konten[nama].judul}</h2>
+        ${konten[nama].isi}
+      `;
+      window.scrollTo(0, 0);
+    }
+
+    function kembali() {
+      document.getElementById("isi-halaman").hidden = true;
+      document.getElementById("konten-utama").hidden = false;
+      window.scrollTo(0, 0);
+    }
+
+    function tampilkanBeranda() {
+      document.getElementById("isi-halaman").hidden = true;
+      document.getElementById("konten-utama").hidden = false;
+    }
+  </script>
+</body>
+</html>
